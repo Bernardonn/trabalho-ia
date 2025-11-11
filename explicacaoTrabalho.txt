@@ -1,0 +1,122 @@
+1️⃣ Treinamento do Modelo
+
+O primeiro passo foi realizar o treinamento de um modelo YOLOv8, utilizando o dataset público CarParts-Seg, que contém imagens de 
+carros com anotações das peças (como portas, para-choques, rodas, faróis etc.).
+
+O YOLOv8 foi escolhido por ser um modelo de detecção e segmentação de objetos em tempo real, muito eficiente mesmo em máquinas com hardware limitado.
+
+O arquivo de configuração (carparts-seg.yaml) foi criado com as informações do dataset, indicando:
+
+O caminho base (path) onde o dataset está localizado;
+
+As subpastas (train, val, test) contendo as imagens e anotações;
+
+E a lista de classes (nomes das peças do carro).
+
+                Exemplo do arquivo carparts-seg.yaml:
+
+                path: C:\Users\CESUL ALUNOS\Desktop\Trabalho-IA\datasets\carparts-seg
+                train: images/train
+                val: images/val
+                test: images/test
+
+                names:
+                0: back_bumper
+                1: front_bumper
+                2: wheel
+                3: hood
+                ...
+
+CMD: yolo task=segment mode=train model=yolov8n-seg.pt data=carparts-seg.yaml epochs=50 imgsz=640
+
+    Explicando:
+
+        task=segment → indica que é um problema de segmentação (não apenas detecção);
+
+        mode=train → modo de treinamento;
+
+        model=yolov8n-seg.pt → modelo base (versão leve “nano” do YOLOv8, ideal para computadores comuns);
+
+        data=carparts-seg.yaml → caminho para o arquivo de configuração do dataset;
+
+        epochs=50 → número de ciclos de treinamento (ajustado para não demorar muito);
+
+        imgsz=640 → tamanho das imagens de entrada (define a resolução de análise).
+
+Após o treinamento, o modelo gerou o arquivo: runs/segment/train4/weights/best.pt
+
+
+2️⃣ Teste do Modelo em uma Imagem
+
+Após o treinamento, foi criado um script Python chamado testar_imagem.py para testar o modelo com uma imagem específica.
+Esse script carrega o modelo treinado, aplica a segmentação na imagem e mostra o resultado na tela.
+
+                    from ultralytics import YOLO
+                    import cv2
+
+                    # Carrega o modelo treinado
+                    model = YOLO("runs/segment/train4/weights/best.pt")
+
+                    # Caminho da imagem de teste
+                    imagem_path = "datasets/carparts-seg/images/val/car6_jpg.rf.7bdd04c18d927ac584d47815322b0ac5.jpg"
+
+                    # Realiza a predição com confiança mínima reduzida (para mostrar mais peças)
+                    resultados = model.predict(source=imagem_path, conf=0.15, show=False)
+
+                    # Plota o resultado segmentado
+                    imagem_segmentada = resultados[0].plot()
+
+                    # Exibe a imagem até o usuário fechar
+                    cv2.imshow("Resultado da Segmentação", imagem_segmentada)
+                    cv2.waitKey(0)
+                    cv2.destroyAllWindows()
+
+🧠 Explicando o código:
+
+    YOLO("runs/segment/train4/weights/best.pt"):
+    Carrega o modelo treinado previamente.
+
+    imagem_path:
+    Define o caminho da imagem de carro que será analisada.
+
+    conf=0.15:
+    Reduz o nível de confiança mínima — isso faz com que o modelo exiba mais peças, mesmo que tenha menor certeza (útil para visualizar mais regiões).
+
+    resultados[0].plot():
+    Gera uma imagem com as marcações coloridas e os contornos das peças detectadas.
+
+    cv2.imshow() e cv2.waitKey(0):
+    Exibe a imagem na tela e espera até que o usuário feche manualmente (não fecha automaticamente).
+
+
+    3️⃣ Resultados Obtidos
+
+Após a execução, o modelo foi capaz de detectar e segmentar diversas peças do carro, como portas, faróis, para-choques e rodas.
+Mesmo com o treinamento reduzido (para poupar tempo e processamento), o modelo apresentou resultados visuais satisfatórios, 
+identificando corretamente as principais partes dos veículos.
+
+Peças mais visíveis e distintas, como rodas e faróis, foram detectadas com maior precisão.
+Peças menores ou com pouca diferença de cor (como vidros e maçanetas) exigiriam mais épocas de treino ou imagens adicionais para melhor desempenho.
+
+
+4️⃣ Conclusão
+
+O projeto demonstrou o funcionamento prático de uma Rede Neural Convolucional (CNN) aplicada à segmentação de imagens.
+Mesmo com limitação de hardware e tempo, foi possível:
+
+Treinar um modelo YOLOv8 funcional;
+
+Aplicar o modelo em imagens reais;
+
+Observar a detecção automática das peças de veículos.
+
+Com ajustes futuros (como aumento do dataset, mais épocas de treino e melhor balanceamento das classes), 
+o modelo pode alcançar alto desempenho em identificação e classificação de componentes automotivos.
+
+
+
+Para treinar mais ainda 
+
+CMD: yolo train model="runs/segment/train4/weights/best.pt" data="C:\Users\CESUL ALUNOS\Desktop\Trabalho-IA\datasets\carparts-seg\carparts-seg.yaml" epochs=5 imgsz=320 batch=2 workers=0 device=cpu name="train_leve"
+
+depois esse CMD: yolo train model="runs/segment/train4/weights/best.pt" data="C:\Users\CESUL ALUNOS\Desktop\Trabalho-IA\datasets\carparts-seg\carparts-seg.yaml" epochs=15 imgsz=416 batch=2 workers=0 device=cpu name="train_medio"

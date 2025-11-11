@@ -1,0 +1,62 @@
+# Caminho base do dataset
+path: C:\Users\CESUL ALUNOS\Desktop\Trabalho-IA\datasets\carparts-seg
+
+# Caminhos relativos a 'path'
+train: images/train
+val: images/val
+test: images/test
+
+# Classes
+names:
+  0: back_bumper
+  1: back_door
+  2: back_glass
+  3: back_left_door
+  4: back_left_light
+  5: back_light
+  6: back_right_door
+  7: back_right_light
+  8: front_bumper
+  9: front_door
+  10: front_glass
+  11: front_left_door
+  12: front_left_light
+  13: front_light
+  14: front_right_door
+  15: front_right_light
+  16: hood
+  17: left_mirror
+  18: object
+  19: right_mirror
+  20: tailgate
+  21: trunk
+  22: wheel
+
+
+# Download script/URL (opcional)
+download: https://github.com/ultralytics/assets/releases/download/v0.0.0/carparts-seg.zip
+
+
+
+# 🧩 Explicando o arquivo carparts-seg.yaml
+
+# Esse arquivo é o “mapa de referência” que o YOLO usa para entender onde estão os dados e quais objetos ele deve aprender a reconhecer.
+
+# Ele contém 3 partes principais:
+#
+#      images/train → imagens usadas para treinar a IA;
+#
+#      images/val → imagens usadas para validar o modelo (ver se ele aprendeu direito);
+#
+#      images/test → imagens opcionais, para testes finais.
+#
+#      Dentro da pasta labels, cada arquivo .txt contém as informações de quais peças aparecem em cada imagem e onde elas estão localizadas.
+
+
+
+# Dentro da pasta labels, cada arquivo .txt contém as informações de quais peças aparecem em cada imagem e onde elas estão localizadas.
+# Cada linha representa um objeto identificado, começando pelo número da classe (definido no YAML) e seguido das 
+# coordenadas normalizadas dos pontos do contorno da peça.
+# Por exemplo, se a linha começa com ‘16’, o modelo sabe, pelo YAML, que essa classe representa o capô (‘hood’).
+# Durante o treinamento, o YOLO usa essas anotações para aprender as características visuais de cada peça — como formato, 
+# cor e posição — e, com isso, consegue reconhecer essas mesmas partes em novas imagens que nunca viu antes.
