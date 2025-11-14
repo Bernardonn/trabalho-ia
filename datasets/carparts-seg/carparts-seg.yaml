@@ -1,12 +1,10 @@
-# Caminho base do dataset
+
 path: C:\Users\CESUL ALUNOS\Desktop\Trabalho-IA\datasets\carparts-seg
 
-# Caminhos relativos a 'path'
 train: images/train
 val: images/val
 test: images/test
 
-# Classes
 names:
   0: back_bumper
   1: back_door
@@ -33,7 +31,6 @@ names:
   22: wheel
 
 
-# Download script/URL (opcional)
 download: https://github.com/ultralytics/assets/releases/download/v0.0.0/carparts-seg.zip
 
 
